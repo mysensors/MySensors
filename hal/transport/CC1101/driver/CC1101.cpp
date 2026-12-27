@@ -22,7 +22,8 @@ static cc1101_internal_t CC1101;
 // Convert from chip RSSI value to "real" RSSI.
 static int8_t CC1101_RSSI_from_chip(const int8_t chipRSSI)
 {
-	return chipRSSI - CC1101_RSSI_OFFSET;
+	// The chip reports RSSI in steps of 0.5 dB.
+	return chipRSSI / 2 - CC1101_RSSI_OFFSET;
 }
 
 uint8_t PA_TABLE_315[8] {
