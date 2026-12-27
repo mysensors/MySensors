@@ -41,8 +41,8 @@ bool transportInit(void)
 	CC1101_registerReceiveCallback( transportRxCallback );
 #endif
 	const bool result = CC1101_initialise();
-#if !defined(MY_GATEWAY_FEATURE) && !defined(MY_CC1101_ATC_MODE_DISABLED)
-	CC1101_setATC(true, CC1101_TARGET_RSSI);
+#if !defined(MY_CC1101_ATC_MODE_DISABLED)
+	CC1101_setATC(MY_CC1101_POWER_LEVEL == CC1101_POWER_AUTO, CC1101_TARGET_RSSI);
 #endif
 	return result;
 }

@@ -59,13 +59,11 @@ static bool CC1101_initialise()
 	CC1101.ackReceived = false;
 	CC1101.dataReceived = false;
 	CC1101.txSequenceNumber = 0;
-#if (MY_CC1101_POWER_LEVEL) == (CC1101_POWER_AUTO)
-	CC1101.powerLevel = CC1101_POWER_7; // initial power.
-	CC1101.ATCenabled = true;
-#else
-	CC1101.powerLevel = MY_CC1101_POWER_LEVEL; // fixed power.
-	CC1101.ATCenabled = false;
-#endif
+	// CC1101_POWER_x are enum values, they cannot be compared by the preprocessor.
+	CC1101.powerLevel = (MY_CC1101_POWER_LEVEL == CC1101_POWER_AUTO)
+	                    ? static_cast<cc1101_powerLevel_t>(MY_CC1101_MAX_POWER_LEVEL) // initial power.
+	                    : MY_CC1101_POWER_LEVEL; // fixed power.
+	CC1101.ATCenabled = false; // see transportInit()
 	CC1101.targetRSSI = CC1101_TARGET_RSSI;
 	CC1101.txComplete = true;
 
