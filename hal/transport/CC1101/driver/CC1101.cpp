@@ -65,7 +65,7 @@ static bool CC1101_initialise()
 	                    ? static_cast<cc1101_powerLevel_t>(MY_CC1101_MAX_POWER_LEVEL) // initial power.
 	                    : MY_CC1101_POWER_LEVEL; // fixed power.
 	CC1101.ATCenabled = false; // see transportInit()
-	CC1101.targetRSSI = CC1101_TARGET_RSSI;
+	CC1101.targetRSSI = MY_CC1101_ATC_TARGET_DBM;
 	CC1101.txComplete = true;
 
 	// Hardware check - when CSN is pulled low, SO should go low.

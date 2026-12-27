@@ -42,7 +42,7 @@ bool transportInit(void)
 #endif
 	const bool result = CC1101_initialise();
 #if !defined(MY_CC1101_ATC_MODE_DISABLED)
-	CC1101_setATC(MY_CC1101_POWER_LEVEL == CC1101_POWER_AUTO, CC1101_TARGET_RSSI);
+	CC1101_setATC(MY_CC1101_POWER_LEVEL == CC1101_POWER_AUTO, MY_CC1101_ATC_TARGET_DBM);
 #endif
 	return result;
 }

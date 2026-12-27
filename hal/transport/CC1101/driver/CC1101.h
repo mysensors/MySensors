@@ -136,7 +136,6 @@ typedef enum cc1101PowerLevel_e {
 
 #define CC1101_ATC_TARGET_RANGE_DBM (15) //!< ATC target range +/- dBm
 #define CC1101_RSSI_OFFSET (74u)          //!< RSSI offset
-#define CC1101_TARGET_RSSI (-50)          //!< RSSI target
 
 #define CC1101_MODEM_S_BR4_8_FD20 0 //!< 135KHz bandwidth, 4800 baud, 19kHz deviation
 #define CC1101_MODEM_M_BR38_4_FD20 1 //!< 200KHz bandwidth, 38400 baud, 47kHz deviation
