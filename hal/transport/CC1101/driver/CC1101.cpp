@@ -144,15 +144,15 @@ static void CC1101_configure()
 #ifdef ESP32
 void IRAM_ATTR CC1101_interruptHandler()
 #else
-static void CC1101_interruptHandler()
+static void IRQ_HANDLER_ATTR CC1101_interruptHandler()
 #endif
 {
-#ifndef ESP32
+#if !defined(ESP32) && !defined(ESP8266)
 	noInterrupts();
 #endif
 	CC1101.irqFired = true;
 	CC1101.radioMode = CC1101_MODE_IDLE;
-#ifndef ESP32
+#if !defined(ESP32) && !defined(ESP8266)
 	interrupts();
 #endif
 }
