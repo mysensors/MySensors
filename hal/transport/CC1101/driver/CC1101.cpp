@@ -22,7 +22,8 @@ static cc1101_internal_t CC1101;
 // Convert from chip RSSI value to "real" RSSI.
 static int8_t CC1101_RSSI_from_chip(const int8_t chipRSSI)
 {
-	return chipRSSI - CC1101_RSSI_OFFSET;
+	// The chip reports RSSI in steps of 0.5 dB.
+	return chipRSSI / 2 - CC1101_RSSI_OFFSET;
 }
 
 uint8_t PA_TABLE_315[8] {
@@ -59,14 +60,12 @@ static bool CC1101_initialise()
 	CC1101.ackReceived = false;
 	CC1101.dataReceived = false;
 	CC1101.txSequenceNumber = 0;
-#if (MY_CC1101_POWER_LEVEL) == (CC1101_POWER_AUTO)
-	CC1101.powerLevel = CC1101_POWER_7; // initial power.
-	CC1101.ATCenabled = true;
-#else
-	CC1101.powerLevel = MY_CC1101_POWER_LEVEL; // fixed power.
-	CC1101.ATCenabled = false;
-#endif
-	CC1101.targetRSSI = CC1101_TARGET_RSSI;
+	// CC1101_POWER_x are enum values, they cannot be compared by the preprocessor.
+	CC1101.powerLevel = (MY_CC1101_POWER_LEVEL == CC1101_POWER_AUTO)
+	                    ? static_cast<cc1101_powerLevel_t>(MY_CC1101_MAX_POWER_LEVEL) // initial power.
+	                    : MY_CC1101_POWER_LEVEL; // fixed power.
+	CC1101.ATCenabled = false; // see transportInit()
+	CC1101.targetRSSI = MY_CC1101_ATC_TARGET_DBM;
 	CC1101.txComplete = true;
 
 	// Hardware check - when CSN is pulled low, SO should go low.
